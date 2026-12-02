@@ -1,0 +1,31 @@
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up environment
+        # Replace with your stack setup, e.g., actions/setup-node@v4 or actions/setup-python@v5
+        run: echo "Configure runtime and install dependencies here"
+
+      - name: Run tests
+        run: echo "Run unit tests and linters here"
+
+  deploy:
+    needs: build-and-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy application
+        # Add deployment commands or action (e.g., to Azure, AWS, Vercel, or SSH target)
+        run: echo "Deploying to production..."
